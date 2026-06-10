@@ -1,0 +1,70 @@
+<form class="card form-card" [formGroup]="form" (ngSubmit)="onSubmit()">
+  <header>
+    <h4>Novo Banco</h4>
+    <p class="sub">Cadastre um banco para vincular aos boletos</p>
+  </header>
+
+  @if (serverError(); as error) {
+    <div class="alert alert-danger" role="alert">{{ error }}</div>
+  }
+
+  <div class="field">
+    <label for="codigo">Código</label>
+    <input
+      id="codigo"
+      type="text"
+      formControlName="codigo"
+      placeholder="Ex.: 341"
+      inputmode="numeric"
+      maxlength="3"
+      [class.invalid]="invalid('codigo')"
+      [attr.aria-invalid]="invalid('codigo')"
+    />
+    @if (invalid('codigo')) {
+      <span class="error">Informe o código com 3 dígitos.</span>
+    } @else {
+      <small>Código de identificação do banco (3 dígitos)</small>
+    }
+  </div>
+
+  <div class="field">
+    <label for="nome">Nome</label>
+    <input
+      id="nome"
+      type="text"
+      formControlName="nome"
+      placeholder="Ex.: Itaú Unibanco"
+      [class.invalid]="invalid('nome')"
+      [attr.aria-invalid]="invalid('nome')"
+    />
+    @if (invalid('nome')) {
+      <span class="error">Informe o nome do banco.</span>
+    }
+  </div>
+
+  <div class="field">
+    <label for="percentualJuros">Juros ao mês (%)</label>
+    <input
+      id="percentualJuros"
+      type="number"
+      formControlName="percentualJuros"
+      placeholder="Ex.: 1,80"
+      step="0.01"
+      min="0"
+      [class.invalid]="invalid('percentualJuros')"
+      [attr.aria-invalid]="invalid('percentualJuros')"
+    />
+    @if (invalid('percentualJuros')) {
+      <span class="error">Informe um percentual maior ou igual a zero.</span>
+    } @else {
+      <small>Percentual aplicado sobre boletos vencidos</small>
+    }
+  </div>
+
+  <div class="actions">
+    <a class="btn btn-ghost" routerLink="/bancos">Cancelar</a>
+    <button class="btn btn-primary" type="submit" [disabled]="saving()">
+      {{ saving() ? 'Salvando...' : 'Salvar banco' }}
+    </button>
+  </div>
+</form>

@@ -1,0 +1,51 @@
+<main class="login-page">
+  <form class="login-card" [formGroup]="form" (ngSubmit)="onSubmit()">
+    <header class="login-head">
+      <div class="logo-mark" aria-hidden="true">B</div>
+      <h1>BoletoApi</h1>
+      <p>Acesse sua conta para gerenciar boletos</p>
+    </header>
+
+    @if (serverError(); as error) {
+      <div class="alert alert-danger" role="alert">{{ error }}</div>
+    }
+
+    <div class="field">
+      <label for="username">Usuário</label>
+      <input
+        id="username"
+        type="text"
+        formControlName="username"
+        placeholder="Digite seu usuário"
+        autocomplete="username"
+        [class.invalid]="invalid('username')"
+        [attr.aria-invalid]="invalid('username')"
+      />
+      @if (invalid('username')) {
+        <span class="error">Informe o usuário.</span>
+      }
+    </div>
+
+    <div class="field">
+      <label for="password">Senha</label>
+      <input
+        id="password"
+        type="password"
+        formControlName="password"
+        placeholder="••••••••"
+        autocomplete="current-password"
+        [class.invalid]="invalid('password')"
+        [attr.aria-invalid]="invalid('password')"
+      />
+      @if (invalid('password')) {
+        <span class="error">Informe a senha.</span>
+      }
+    </div>
+
+    <button class="btn btn-primary" type="submit" [disabled]="loading()">
+      {{ loading() ? 'Entrando...' : 'Entrar' }}
+    </button>
+
+    <footer class="login-foot">Autenticação via JWT · BoletoApi v1.0</footer>
+  </form>
+</main>

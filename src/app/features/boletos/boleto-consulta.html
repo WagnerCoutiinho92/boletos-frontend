@@ -1,0 +1,80 @@
+<div class="page-head">
+  <div>
+    <h3>Consultar Boleto</h3>
+    <p>Busque um boleto pelo Id — se vencido, o valor com juros é calculado pela API</p>
+  </div>
+  <a class="btn btn-primary" routerLink="novo">+ Novo Boleto</a>
+</div>
+
+<form class="busca-row" (submit)="$event.preventDefault(); buscar()">
+  <div class="search">
+    <span aria-hidden="true">🔍</span>
+    <input
+      type="search"
+      placeholder="Id do boleto..."
+      aria-label="Id do boleto"
+      inputmode="numeric"
+      (input)="onIdInput($event)"
+    />
+  </div>
+  <button class="btn btn-primary" type="submit" [disabled]="loading()">
+    {{ loading() ? 'Buscando...' : 'Buscar' }}
+  </button>
+</form>
+
+@if (criadoId(); as id) {
+  <div class="alert alert-success" role="status">
+    Boleto criado com sucesso{{ id ? ' (Id ' + id + ')' : '' }}. Use a busca acima para consultá-lo.
+  </div>
+}
+
+@if (error(); as message) {
+  <div class="alert alert-danger" role="alert">{{ message }}</div>
+}
+
+@if (boleto(); as b) {
+  <div class="card form-card">
+    <div class="boleto-head">
+      <h4>Boleto #{{ b.id }}</h4>
+      @if (vencido()) {
+        <span class="badge badge-danger">Vencido</span>
+      } @else {
+        <span class="badge badge-ok">Em dia</span>
+      }
+    </div>
+
+    <div class="detail-grid">
+      <div class="detail">
+        <div class="k">Pagador</div>
+        <div class="v">{{ b.nomeDoPagador }}</div>
+        <div class="doc">{{ b.cpfCnpjDoPagador }}</div>
+      </div>
+      <div class="detail">
+        <div class="k">Beneficiário</div>
+        <div class="v">{{ b.nomeDosBeneficiario }}</div>
+        <div class="doc">{{ b.cpfCnpjDoBeneficiario }}</div>
+      </div>
+      <div class="detail">
+        <div class="k">Valor original</div>
+        <div class="v">{{ b.valor | currency: 'BRL' }}</div>
+      </div>
+      <div class="detail">
+        <div class="k">Vencimento</div>
+        <div class="v">{{ b.dataDeVencimento | date: 'dd/MM/yyyy' }}</div>
+      </div>
+      @if (b.observacao) {
+        <div class="detail obs">
+          <div class="k">Observação</div>
+          <div class="v">{{ b.observacao }}</div>
+        </div>
+      }
+    </div>
+
+    @if (vencido() && b.valorComJuros != null) {
+      <div class="total-box">
+        <span class="k">Valor com juros</span>
+        <span class="v">{{ b.valorComJuros | currency: 'BRL' }}</span>
+      </div>
+    }
+  </div>
+}

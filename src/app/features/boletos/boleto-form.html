@@ -1,0 +1,138 @@
+<form class="card form-card" [formGroup]="form" (ngSubmit)="onSubmit()">
+  <header>
+    <h4>Novo Boleto</h4>
+    <p class="sub">Cadastre um boleto vinculado a um banco</p>
+  </header>
+
+  @if (serverError(); as error) {
+    <div class="alert alert-danger" role="alert">{{ error }}</div>
+  }
+
+  <div class="field">
+    <label for="nomeDoPagador">Nome do pagador</label>
+    <input
+      id="nomeDoPagador"
+      type="text"
+      formControlName="nomeDoPagador"
+      placeholder="Ex.: Maria Oliveira"
+      [class.invalid]="invalid('nomeDoPagador')"
+      [attr.aria-invalid]="invalid('nomeDoPagador')"
+    />
+    @if (invalid('nomeDoPagador')) {
+      <span class="error">Informe o nome do pagador.</span>
+    }
+  </div>
+
+  <div class="field">
+    <label for="cpfCnpjDoPagador">CPF/CNPJ do pagador</label>
+    <input
+      id="cpfCnpjDoPagador"
+      type="text"
+      formControlName="cpfCnpjDoPagador"
+      placeholder="Ex.: 123.456.789-00"
+      [class.invalid]="invalid('cpfCnpjDoPagador')"
+      [attr.aria-invalid]="invalid('cpfCnpjDoPagador')"
+    />
+    @if (invalid('cpfCnpjDoPagador')) {
+      <span class="error">Informe o CPF ou CNPJ do pagador.</span>
+    }
+  </div>
+
+  <div class="field">
+    <label for="nomeDosBeneficiario">Nome do beneficiário</label>
+    <input
+      id="nomeDosBeneficiario"
+      type="text"
+      formControlName="nomeDosBeneficiario"
+      placeholder="Ex.: Empresa XYZ Ltda"
+      [class.invalid]="invalid('nomeDosBeneficiario')"
+      [attr.aria-invalid]="invalid('nomeDosBeneficiario')"
+    />
+    @if (invalid('nomeDosBeneficiario')) {
+      <span class="error">Informe o nome do beneficiário.</span>
+    }
+  </div>
+
+  <div class="field">
+    <label for="cpfCnpjDoBeneficiario">CPF/CNPJ do beneficiário</label>
+    <input
+      id="cpfCnpjDoBeneficiario"
+      type="text"
+      formControlName="cpfCnpjDoBeneficiario"
+      placeholder="Ex.: 12.345.678/0001-90"
+      [class.invalid]="invalid('cpfCnpjDoBeneficiario')"
+      [attr.aria-invalid]="invalid('cpfCnpjDoBeneficiario')"
+    />
+    @if (invalid('cpfCnpjDoBeneficiario')) {
+      <span class="error">Informe o CPF ou CNPJ do beneficiário.</span>
+    }
+  </div>
+
+  <div class="field-row">
+    <div class="field">
+      <label for="valor">Valor (R$)</label>
+      <input
+        id="valor"
+        type="number"
+        formControlName="valor"
+        placeholder="Ex.: 350,00"
+        step="0.01"
+        min="0.01"
+        [class.invalid]="invalid('valor')"
+        [attr.aria-invalid]="invalid('valor')"
+      />
+      @if (invalid('valor')) {
+        <span class="error">Informe um valor maior que zero.</span>
+      }
+    </div>
+
+    <div class="field">
+      <label for="dataDeVencimento">Data de vencimento</label>
+      <input
+        id="dataDeVencimento"
+        type="date"
+        formControlName="dataDeVencimento"
+        [class.invalid]="invalid('dataDeVencimento')"
+        [attr.aria-invalid]="invalid('dataDeVencimento')"
+      />
+      @if (invalid('dataDeVencimento')) {
+        <span class="error">Informe a data de vencimento.</span>
+      }
+    </div>
+  </div>
+
+  <div class="field">
+    <label for="bancoId">Banco</label>
+    <select
+      id="bancoId"
+      formControlName="bancoId"
+      [class.invalid]="invalid('bancoId')"
+      [attr.aria-invalid]="invalid('bancoId')"
+    >
+      <option [ngValue]="null" disabled>Selecione um banco...</option>
+      @for (banco of bancos(); track banco.codigoDoBanco) {
+        <option [ngValue]="banco.id">{{ banco.codigoDoBanco }} · {{ banco.nomeDoBanco }}</option>
+      }
+    </select>
+    @if (invalid('bancoId')) {
+      <span class="error">Selecione o banco do boleto.</span>
+    }
+  </div>
+
+  <div class="field">
+    <label for="observacao">Observação (opcional)</label>
+    <input
+      id="observacao"
+      type="text"
+      formControlName="observacao"
+      placeholder="Alguma anotação sobre o boleto"
+    />
+  </div>
+
+  <div class="actions">
+    <a class="btn btn-ghost" routerLink="/boletos">Cancelar</a>
+    <button class="btn btn-primary" type="submit" [disabled]="saving()">
+      {{ saving() ? 'Salvando...' : 'Salvar boleto' }}
+    </button>
+  </div>
+</form>

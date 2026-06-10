@@ -1,0 +1,57 @@
+<div class="page-head">
+  <div>
+    <h3>Bancos</h3>
+    <p>Gerencie os bancos cadastrados e seus percentuais de juros</p>
+  </div>
+  <a class="btn btn-primary" routerLink="novo">+ Novo Banco</a>
+</div>
+
+<div class="search">
+  <span aria-hidden="true">🔍</span>
+  <input
+    type="search"
+    placeholder="Buscar por código ou nome..."
+    aria-label="Buscar banco por código ou nome"
+    (input)="onFiltro($event)"
+  />
+</div>
+
+@if (loading()) {
+  <div class="card" aria-live="polite">Carregando bancos...</div>
+} @else if (error(); as message) {
+  <div class="alert alert-danger" role="alert">
+    {{ message }}
+    <button class="btn btn-ghost" type="button" (click)="load()">Tentar novamente</button>
+  </div>
+} @else {
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th style="width: 160px">Código</th>
+          <th>Nome</th>
+          <th style="width: 180px">Juros ao mês</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (banco of filtrados(); track banco.codigoDoBanco) {
+          <tr>
+            <td>{{ banco.codigoDoBanco }}</td>
+            <td class="strong">{{ banco.nomeDoBanco }}</td>
+            <td>{{ banco.percentualDeJuros | number: '1.2-2' }}%</td>
+          </tr>
+        } @empty {
+          <tr>
+            <td class="empty" colspan="3">
+              @if (filtro()) {
+                Nenhum banco encontrado para "{{ filtro() }}".
+              } @else {
+                Nenhum banco cadastrado ainda. Clique em "+ Novo Banco" para começar.
+              }
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+}

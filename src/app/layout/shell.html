@@ -1,0 +1,35 @@
+<div class="shell">
+  <nav class="sidebar" aria-label="Menu principal">
+    <div class="sb-logo">
+      <div class="logo-mark" aria-hidden="true">B</div>
+      <span>BoletoApi</span>
+    </div>
+
+    <a class="nav-item" routerLink="/bancos" routerLinkActive="active">
+      <span aria-hidden="true">🏦</span> Bancos
+    </a>
+    <a class="nav-item" routerLink="/boletos" routerLinkActive="active">
+      <span aria-hidden="true">🧾</span> Boletos
+    </a>
+
+    <button class="nav-item exit" type="button" (click)="logout()">
+      <span aria-hidden="true">↩</span> Sair
+    </button>
+  </nav>
+
+  <div class="main">
+    <header class="topbar">
+      <h2>{{ sectionTitle() }}</h2>
+      <div class="user">
+        <div class="avatar" aria-hidden="true">
+          {{ (auth.username() ?? 'U').charAt(0).toUpperCase() }}
+        </div>
+        {{ auth.username() ?? 'usuário' }}
+      </div>
+    </header>
+
+    <main class="content">
+      <router-outlet />
+    </main>
+  </div>
+</div>
